@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  namespace: traefik-example
+  labels:
+    app: traefik-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: traefik-app
+  template:
+    metadata:
+      labels:
+        app: traefik-app
+    spec:
+      containers:
+      - name: echo-server
+        image: kicbase/echo-server:1.0
+        ports:
+        - containerPort: 8080
